@@ -76,6 +76,11 @@ alias.watch()
   `alias.labels` (a dictionary) over them; `alias.plural(3, "new_answers")` is "3 nowe odpowiedzi" in
   Polish (one, few, many as Polish has them). The redactor takes them too:
   `AliasRedactor.open(self, img, alias.language, alias.labels)`.
+  The same words are in the TypeScript and Swift clients. More:
+  [Languages](https://getalias.support/guide/integration/languages).
+- **Labels:** `report(note, null, null, null, [], "", ["feedback"])` puts label ids of the product's
+  (**Products → Labels** on the panel) on the ticket, for a screen that already knows what it is; one the
+  product hasn't is dropped. They're support's from then on: not in the user's views of the ticket.
 - **A revoked key:** a failed call's result has `code` `"key_revoked"` when this build's key was revoked,
   and `reason`, support's words for the player when they gave some ("This version is no longer
   supported"), to show as they are.

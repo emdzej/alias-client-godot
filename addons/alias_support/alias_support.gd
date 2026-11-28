@@ -200,9 +200,12 @@ func claim_transfer(code: String) -> Dictionary:
 
 ## A report: the note, a screenshot (an Image, JPEG bytes, or none), the context and telemetry from the
 ## providers unless given, files (each {name, data: PackedByteArray or Image}), the note's format
-## ("text/plain", the default, or "text/markdown").
-func report(note: String, screenshot: Variant = null, context: Variant = null, telemetry: Variant = null, attachments: Array = [], format := "") -> Dictionary:
+## ("text/plain", the default, or "text/markdown"), and labels: label ids of the product's to put on it (a
+## feedback button's "feedback"; one it hasn't is dropped; support's from then on, not in the user's views).
+func report(note: String, screenshot: Variant = null, context: Variant = null, telemetry: Variant = null, attachments: Array = [], format := "", labels: Array = []) -> Dictionary:
 	var b: Dictionary = await _body({"note": note, "app_version": app_version}, "note", format, screenshot, context, telemetry)
+	if not labels.is_empty():
+		b["labels"] = labels
 	return await _send_report("/api/v1/tickets", b, screenshot, attachments)
 
 func tickets() -> Dictionary:
