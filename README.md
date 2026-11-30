@@ -81,6 +81,11 @@ alias.watch()
 - **Labels:** `report(note, null, null, null, [], "", ["feedback"])` puts label ids of the product's
   (**Products → Labels** on the panel) on the ticket, for a screen that already knows what it is; one the
   product hasn't is dropped. They're support's from then on: not in the user's views of the ticket.
+- **Attributes:** `await alias.attributes()` is the user's attributes, the product's facts about them
+  (**Products → User attributes** on the panel, set by support on the user), id → value: `{"plan": "pro"}`;
+  `{}` for none or when the service can't be reached. Read only: an app can't set them. Where one decides
+  something that matters, decide it on your backend: `await alias.attributes_token(nonce)` gives a signed
+  token for it to check (https://getalias.support/guide/integration/trusted-attributes).
 - **A revoked key:** a failed call's result has `code` `"key_revoked"` when this build's key was revoked,
   and `reason`, support's words for the player when they gave some ("This version is no longer
   supported"), to show as they are.

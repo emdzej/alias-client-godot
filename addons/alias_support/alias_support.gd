@@ -162,6 +162,25 @@ static func _zero_bits(b: PackedByteArray) -> int:
 func me() -> Dictionary:
 	return await _request(HTTPClient.METHOD_GET, "/api/v1/me")
 
+## The user's attributes (id → value), as support set them: (await alias.attributes()).get("plan") == "pro".
+## Read only; {} when there are none, or the service couldn't be reached.
+## What the service says of this user (id, product, attributes), signed: a JWT for your own backend, which
+## checks it with the deployment's keys (<url>/.well-known/jwks.json) and trusts it, not what the game says.
+## r.data.token, good for 5 minutes (r.data.expires_at). nonce: your backend's, put in the token as sent.
+## Checking it in the game proves nothing: whoever controls the device controls the check.
+func attributes_token(nonce := "") -> Dictionary:
+	var path := "/api/v1/me/token"
+	if nonce != "":
+		path += "?nonce=" + nonce.uri_encode()
+	return await _request(HTTPClient.METHOD_GET, path)
+
+
+func attributes() -> Dictionary:
+	var r: Dictionary = await me()
+	if r.ok and r.data is Dictionary and r.data.get("attributes") is Dictionary:
+		return r.data.attributes
+	return {}
+
 ## Erase the id and everything of it at the service, and forget it here.
 func erase_me() -> Dictionary:
 	var r: Dictionary = await _request(HTTPClient.METHOD_DELETE, "/api/v1/me")
