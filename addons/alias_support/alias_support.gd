@@ -197,11 +197,20 @@ func get_contact() -> Dictionary:
 ## Give a contact ("email" or "other"), only once the user agreed to `consent`: the product's
 ## contact_consent ({text, version}; or get_contact's consent), shown to them whole. The service records
 ## the consent with its text; one to an older text than the product's now is refused (409: ask again).
-func set_contact(kind: String, value: String, consent: Dictionary) -> Dictionary:
+## email_answers: support's answers by email too (an email contact, where the product's email_answers is
+## true); a link is mailed to confirm the address first (the contact's email_answers: "pending", then "on").
+func set_contact(kind: String, value: String, consent: Dictionary, email_answers := false) -> Dictionary:
 	if String(consent.get("version", "")) == "":
 		return _fail(0, "set_contact: the consent the user agreed to (contact_consent)")
-	return await _request(HTTPClient.METHOD_PUT, "/api/v1/me/contact", {"kind": kind, "value": value,
-		"consent": {"version": consent.version, "app_version": app_version}})
+	var body := {"kind": kind, "value": value, "consent": {"version": consent.version, "app_version": app_version}}
+	if email_answers:
+		body["email_answers"] = true
+	return await _request(HTTPClient.METHOD_PUT, "/api/v1/me/contact", body)
+
+## Support's answers by email: on, a link is mailed to confirm the address (asked again while pending, it's
+## sent again); off, at once. The contact's state comes back ({contact: {email_answers: "off" | "pending" | "on"}}).
+func set_email_answers(on: bool) -> Dictionary:
+	return await _request(HTTPClient.METHOD_POST, "/api/v1/me/contact/answers", {"on": on})
 
 func withdraw_contact() -> Dictionary:
 	return await _request(HTTPClient.METHOD_DELETE, "/api/v1/me/contact")

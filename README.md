@@ -31,6 +31,11 @@ alias.watch()
   whole by the field, with an unticked "I agree", and only then `set_contact("email" | "other", value,
   contact_consent)`: the service records the consent with that text. `get_contact()`, `withdraw_contact()`
   (the consent's record stays, ended, until the identity goes).
+- **Answers by email:** where `get_product()`'s `email_answers` is true, offer an unticked checkbox by an
+  email field (`AliasWords`' `email_answers`, `email_answers_note`) and pass it: `set_contact("email", value,
+  contact_consent, true)`. The contact's `email_answers` is `"pending"` until the user opens a link mailed to
+  the address (`email_answers_pending`), then `"on"`; `set_email_answers(true)` sends the link again,
+  `set_email_answers(false)` stops them. An entry the user wrote by email has `via: "email"` (`by_email`).
 - **Screenshots and files:** `report(note, screenshot, context, telemetry, attachments, format)` (and
   `reply(id, body, …)` the same). The screenshot is an `Image` (sent as a JPEG) or JPEG bytes. Attachments
   are `[{name, data}]`, where `data` is a `PackedByteArray` or an `Image`. With files the request goes as

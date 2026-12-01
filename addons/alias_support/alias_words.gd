@@ -2,7 +2,7 @@ class_name AliasWords
 extends RefCounted
 ## The addon's words, built in: English and Polish (LANGUAGES), for AliasRedactor's buttons and for the
 ## UI a game draws itself (a ticket's status, who wrote an entry, "I agree" by the consent, a count of new
-## answers). Any other language gets English; a game's own words go over them (AliasSupport.labels,
+## answers, answers by email: the checkbox, its note, pending, resend, stop, an entry's "by email"). Any other language gets English; a game's own words go over them (AliasSupport.labels,
 ## AliasRedactor.labels), or bring another language whole.
 ##
 ##   var w := AliasWords.words(alias.language, {"done": "Wyślij"})
@@ -17,6 +17,9 @@ const WORDS := {
 		"status_open": "Open", "status_in_progress": "In progress", "status_waiting": "Waiting on you",
 		"status_resolved": "Resolved", "status_closed": "Closed",
 		"you": "You", "support": "Support", "agent": "Automated reply", "agree": "I agree",
+		"email_answers": "Also email me support's answers", "email_answers_note": "We'll email you a link to confirm the address first.",
+		"email_answers_pending": "Check your email to confirm the address.", "email_answers_resend": "Send the link again",
+		"email_answers_on": "Support's answers come to your email too.", "email_answers_stop": "Stop the emails", "by_email": "by email",
 		"new_answers": ["{n} new answer", "{n} new answers"],
 	},
 	"pl": {
@@ -24,6 +27,9 @@ const WORDS := {
 		"status_open": "Otwarte", "status_in_progress": "W toku", "status_waiting": "Czeka na Ciebie",
 		"status_resolved": "Rozwiązane", "status_closed": "Zamknięte",
 		"you": "Ty", "support": "Wsparcie", "agent": "Odpowiedź automatyczna", "agree": "Zgadzam się",
+		"email_answers": "Wysyłaj mi też odpowiedzi wsparcia e-mailem", "email_answers_note": "Najpierw wyślemy link, aby potwierdzić adres.",
+		"email_answers_pending": "Sprawdź pocztę, aby potwierdzić adres.", "email_answers_resend": "Wyślij link ponownie",
+		"email_answers_on": "Odpowiedzi wsparcia przychodzą też na Twój e-mail.", "email_answers_stop": "Nie wysyłaj e-maili", "by_email": "e-mailem",
 		"new_answers": ["{n} nowa odpowiedź", "{n} nowe odpowiedzi", "{n} nowych odpowiedzi"],
 	},
 }
